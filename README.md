@@ -5,7 +5,7 @@
 
 **Shared journeys. Clear expenses. Fair settlements.**
 
-A standalone Android experience by **Openroot Systems** — built with Kotlin and Jetpack Compose.
+A standalone Android application by **Openroot Systems** — built with Kotlin and Jetpack Compose.
 
 <br/>
 
@@ -13,7 +13,7 @@ A standalone Android experience by **Openroot Systems** — built with Kotlin an
 [![Kotlin](https://img.shields.io/badge/BUILT_WITH-KOTLIN-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/UI-JETPACK_COMPOSE-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
 [![Version](https://img.shields.io/badge/VERSION-1.0.0-4169E1?style=for-the-badge)](https://github.com/COMEONSOM/secret-by-openroot-systems/releases/tag/v1.0.0)
-[![Offline](https://img.shields.io/badge/CORE_FEATURES-OFFLINE-222222?style=for-the-badge&logo=android&logoColor=white)](#offline-first-by-design)
+[![Offline](https://img.shields.io/badge/CORE_FEATURES-OFFLINE-222222?style=for-the-badge&logo=android&logoColor=white)](#data-storage-and-limitations)
 
 <br/>
 
@@ -24,144 +24,102 @@ A standalone Android experience by **Openroot Systems** — built with Kotlin an
 
 ---
 
-## ✦ Overview
+## Project Overview
 
-**Secret** is a native Android app for organising shared trip expenses without the spreadsheet juggling. Add participants, record who paid, choose how each expense is distributed, and review balances and settlements in one place.
+**Secret** is a native Android application engineered for organizing shared group travel expenses. It provides participant management, single and multi-payer expense recording, automatic and manual distribution modes, and deterministic balance and settlement calculations.
 
-Built as an independent product by **Openroot Systems**, Secret runs locally on the device. It does not depend on the Openroot Systems website at runtime, and its core expense-management features do not require an internet connection.
+Developed as an independent product by **Openroot Systems**, Secret operates locally on the device, ensuring full offline availability and data privacy without cloud backend dependencies.
 
-> **Made for groups that want the trip memories — not the confusion over money.**
+## Core Features
 
-## ✦ What you can do
+- **Trip Management**: Trip initialization, naming, and locking mechanism for finalized expense reports.
+- **Participant Management**: Add, manage, and track up to 75 participants per trip.
+- **Flexible Payer Support**: Record expenses paid by a single member or distributed across multiple payers.
+- **Expense Distribution**: Choose between automatic equal splitting (precise to the paisa) or manual distribution entry.
+- **Expense History & Editing**: Review recorded expenses, edit entry titles and details, track edit counts, and perform selective deletion with undo support.
+- **Settlement Engine**: Calculate net contributions and generate optimized debt settlement instructions (who owes whom).
+- **PDF Report Export**: Generate native PDF expense reports utilizing Android system document storage APIs.
+- **Multi-Language Support**: Runtime interface localization for English, Hindi, and Bengali.
+- **Local Persistence**: Secure app-private local JSON serialization storage via `SharedPreferences`.
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🧭 Trip setup</h3>
-      Create a trip, give it a name, and lock the trip details before recording expenses.
-    </td>
-    <td width="50%" valign="top">
-      <h3>👥 Group management</h3>
-      Add and manage up to <strong>75 participants</strong> in a trip.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>💳 Flexible payments</h3>
-      Record expenses paid by one person or split a payment across multiple payers.
-    </td>
-    <td width="50%" valign="top">
-      <h3>⚖️ Expense distribution</h3>
-      Choose automatic equal splitting or enter a manual distribution for each expense.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>📊 Balances & settlements</h3>
-      Review contributions, balances and settlement summaries to understand who owes whom.
-    </td>
-    <td width="50%" valign="top">
-      <h3>📄 PDF reports</h3>
-      Export a trip expense report using Android's system Save As document picker.
-    </td>
-  </tr>
-</table>
+## Technology Stack
 
-### More built-in capabilities
-
-- Up to **500 expense entries** per trip.
-- Paise-based automatic equal splitting to preserve the smallest currency unit.
-- Validation to ensure payer totals and distribution totals match the expense amount.
-- Expense history with editing, edit counts, selective deletion and undo.
-- Interface language options: **English, Hindi and Bengali**.
-- Openroot's restrained black-and-white visual identity with Royal Blue primary actions.
-
-## ✦ Product principles
-
-| Principle | How Secret handles it |
-|---|---|
-| **Local-first** | Trip details, members and expenses are stored in the app's private local storage. |
-| **No website dependency** | The Android app is a separate native project and does not rely on the website at runtime. |
-| **Offline core** | Internet access is not required for core expense-management features. |
-| **Transparent calculations** | Payer totals and distribution totals are validated against the recorded expense amount. |
-| **User-controlled reports** | PDF export opens Android's Save As document picker. |
-
-## ✦ Technology
-
-| Layer | Technology |
+| Layer | Component & Version |
 |---|---|
 | Language | Kotlin `2.2.21` |
-| UI | Jetpack Compose |
-| Android Gradle Plugin | `8.13.2` |
-| Build system | Gradle `8.13` |
-| Compile / Target SDK | Android API `36` |
-| Minimum Android version | Android `8.0` (API `26`) |
-| JDK | `17` or newer |
-| Persistence | App-private local preferences storage |
+| UI Toolkit | Jetpack Compose (BOM `2025.12.00`) |
+| Android Gradle Plugin | `9.5.3` |
+| Kotlin Gradle Plugin | `2.2.21` |
+| Build System | Gradle `9.6.0` |
+| Compile / Target SDK | API `36` (Android 16+) |
+| Minimum SDK | API `26` (Android 8.0) |
+| JDK Requirement | Java `17` or newer |
+| Persistence | App-private local storage (`SharedPreferences`) |
 
-## ✦ Project structure
+## Project Architecture
+
+The application follows a clean, modular structure centered around Jetpack Compose and local repository patterns:
+
+- `MainActivity.kt`: Entry point hosting the Compose runtime, window configuration, and theme initialization.
+- `TravelExpenseApp.kt`: Main application UI container implementing scaffold layouts, tab routing (Add, Summary, Members), and state management.
+- `ExpenseRepository.kt`: Local data access layer handling serialization, deserialization, and persistence of `AppSnapshot` records in `SharedPreferences`.
+- `Models.kt`: Domain data models (`ExpenseRecord`, `AppSnapshot`, `NetContribution`, `Settlement`, `TripSummary`) and calculation utilities (`ExpenseCalculator`).
+- `AppStrings.kt`: Multi-language dictionary and localization resolution functions for English, Hindi, and Bengali.
+- `PdfExporter.kt`: Native PDF document generator rendering structured summaries and history reports.
+
+## Repository Structure
 
 ```text
 OpenrootTravelExpenseManager/
 ├── app/
 │   ├── build.gradle.kts
-│   └── src/main/
-│       ├── AndroidManifest.xml
-│       ├── java/com/openroot/travelmanager/
-│       │   ├── MainActivity.kt
-│       │   ├── data/
-│       │   │   └── ExpenseRepository.kt
-│       │   ├── model/
-│       │   │   └── Models.kt
-│       │   ├── ui/
-│       │   │   ├── AppStrings.kt
-│       │   │   └── TravelExpenseApp.kt
-│       │   └── util/
-│       │       └── PdfExporter.kt
-│       └── res/                 # App icons, wordmark and launcher resources
+│   └── src/
+│       ├── main/
+│       │   ├── AndroidManifest.xml
+│       │   ├── java/com/openroot/travelmanager/
+│       │   │   ├── MainActivity.kt
+│       │   │   ├── data/
+│       │   │   │   └── ExpenseRepository.kt
+│       │   │   ├── model/
+│       │   │   │   └── Models.kt
+│       │   │   ├── ui/
+│       │   │   │   ├── AppStrings.kt
+│       │   │   │   ├── TravelExpenseApp.kt
+│       │   │   │   └── TravelExpensePreviews.kt
+│       │   │   └── util/
+│       │   │       └── PdfExporter.kt
+│       │   └── res/
+│       └── test/
+│           └── java/com/openroot/travelmanager/model/
+│               └── ExpenseCalculatorTest.kt
 ├── gradle/
 │   └── wrapper/
 │       └── gradle-wrapper.properties
 ├── build.gradle.kts
+├── gradle.properties
 ├── settings.gradle.kts
 ├── gradlew
 └── gradlew.bat
 ```
 
-## ✦ Get started
+## Development Setup
 
-### Requirements
+### Prerequisites
 
-Before building, make sure you have:
+- JDK **17** or newer installed and configured in system path.
+- Android SDK Platform **36** with corresponding Build-Tools and Platform-Tools.
+- Android Studio or any compatible IDE (VS Code with terminal).
 
-- JDK **17 or newer**.
-- Android SDK Platform **36**.
-- Android SDK Build-Tools and Platform-Tools.
-- An internet connection for the initial Gradle and dependency download.
+### Setup Steps
 
-The Gradle wrapper is included in the project. The wrapper uses Gradle `8.13`; it can download the required distribution on first use. Once dependencies are available locally, core app development and use can continue offline.
+1. Clone the repository locally.
+2. Open the project root folder in your IDE.
+3. Ensure JDK 17 is selected for Gradle JDK settings.
+4. Synchronize Gradle dependencies using the included Gradle wrapper (`gradlew`).
 
-### Option A — Android Studio
+## Build Instructions
 
-1. Download or clone this repository and open the project folder in Android Studio.
-2. Choose **Open** — do not create a new project.
-3. Select the folder containing `settings.gradle.kts`.
-4. Allow Gradle Sync to complete.
-5. If prompted, install Android SDK Platform 36 and the required Build-Tools through **Tools → SDK Manager**.
-
-**Build a debug APK:**
-
-1. Open **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
-2. Wait for the build to finish and select **Locate** in the notification.
-3. Find the APK at:
-
-   ```text
-   app/build/outputs/apk/debug/app-debug.apk
-   ```
-
-### Option B — VS Code or terminal
-
-Open the project root — the folder containing `settings.gradle.kts` — in VS Code. Use its integrated terminal.
+### Build Debug APK
 
 **Windows PowerShell:**
 
@@ -175,105 +133,74 @@ Open the project root — the folder containing `settings.gradle.kts` — in VS 
 ./gradlew assembleDebug
 ```
 
-The debug APK is generated at:
+Output APK path:
 
 ```text
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-To run the available unit tests:
+### Run Unit Tests
+
+**Windows PowerShell:**
 
 ```powershell
-# Windows
 .\gradlew.bat test
+```
 
-# macOS / Linux
+**macOS / Linux:**
+
+```bash
 ./gradlew test
 ```
 
-> **VS Code note:** VS Code can be used as the code editor and Gradle command environment. Android Studio remains useful for SDK and emulator management, Compose previews and Android-specific debugging tools.
+## Release and Signing
 
-## ✦ Install on an Android device
+For production release builds:
 
-1. Build the debug APK, or download the signed APK from the Releases section.
-2. Transfer the APK to your Android device or download it directly on the device.
-3. Open the APK and follow Android's installation prompts.
-4. Android may ask you to allow installation from the app or browser used to open the file.
+1. Configure a release keystore (`.jks`) and signing credentials in `app/build.gradle.kts` using environment variables or local properties.
+2. Execute the release build task:
 
-For USB installation and debugging, enable **Developer options** and **USB debugging** on the device, connect it to your computer, and use Android Studio or ADB.
+   ```powershell
+   .\gradlew.bat assembleRelease
+   ```
 
-## ✦ Create a signed release
+3. Ensure signing keys and passwords are never committed to version control.
 
-For a distributable release APK:
+## Data Storage and Limitations
 
-1. In Android Studio, select **Build → Generate Signed Bundle / APK**.
-2. Choose **APK**.
-3. Create a keystore or select the existing release keystore.
-4. Select the `release` build variant and complete the signing wizard.
-5. Locate the generated signed APK from the build notification.
+- **Local Storage**: All trip names, participants, and expense records are stored locally within app-private storage.
+- **Cloud Synchronization**: There is no cloud backend or automatic cross-device synchronization.
+- **Backup Limitations**: Data backup relies on Android system backup policies or manual PDF report generation. Uninstalling the application or clearing app data removes local records.
 
-**Protect the signing key:** Keep the `.jks` / `.keystore` file and its passwords outside the repository. Back them up securely. Never commit signing credentials to Git or upload them as release assets. Future updates to the same app identity must use the appropriate existing signing key.
+## Security
 
-### Latest release
+- Private application data is sandboxed within the Android runtime environment.
+- Signing keystores and release credentials must remain excluded via `.gitignore` configurations.
+- Dependencies are managed with explicit version constraints.
 
-The current published version is **v1.0.0**.
+## Contribution Guidelines
 
-<div align="center">
+1. Fork the repository and create a feature branch (`feature/your-feature-name`).
+2. Adhere to Kotlin and Jetpack Compose coding standards.
+3. Verify all unit tests pass (`.\gradlew.bat test`).
+4. Submit a pull request detailing the architectural or feature additions.
 
-[![Download Secret v1.0.0](https://img.shields.io/badge/GET_SECRET_v1.0.0-DOWNLOAD-24C99A?style=for-the-badge&logo=android&logoColor=071B17)](https://github.com/COMEONSOM/secret-by-openroot-systems/releases/download/v1.0.0/Secret-v1.0.0.apk)
+## Troubleshooting
 
-</div>
+- **Gradle Sync Failures**: Verify that JDK 17 is active and internet access is available for initial dependency resolution.
+- **Missing SDK API 36**: Open Android Studio SDK Manager and install API 36 platform and build tools.
+- **Build Resource Errors**: Ensure all image resources in `res/drawable-nodpi` follow lowercase naming conventions (`[a-z0-9_]+`).
 
-## ✦ Offline-first by design
-
-Secret stores trip details, participants and expenses in the app's private local storage. This data is **not uploaded** to the Openroot Systems website or a cloud database.
-
-A few things to know:
-
-- Android app data is separate from browser `localStorage`; existing web records are not imported automatically.
-- The app does not currently synchronise trips across multiple phones or with the website.
-- Clearing app data or uninstalling the app can remove locally stored records.
-- Export important trip reports as PDFs and keep your own backups.
-
-## ✦ PDF export notes
-
-- PDF export uses Android's Save As document picker.
-- The initial native version produces an English-labelled report.
-- Trip, participant and expense names are printed as entered.
-- Android system fonts provide script fallback for Hindi and Bengali names.
-
-## ✦ Troubleshooting
-
-<details>
-  <summary><strong>Gradle Sync fails</strong></summary>
-  <p>Check your internet connection, confirm that JDK 17 or newer is selected in the Gradle settings, and try syncing again.</p>
-</details>
-
-<details>
-  <summary><strong>Android SDK Platform 36 is missing</strong></summary>
-  <p>Open <strong>Tools → SDK Manager → SDK Platforms</strong>, install Android 16 / API 36, and make sure Android SDK Build-Tools and Platform-Tools are installed.</p>
-</details>
-
-<details>
-  <summary><strong>Previous test data appears in the app</strong></summary>
-  <p>Trip data is stored locally. Use the in-app full-delete option to clear it. Uninstalling and reinstalling may also remove local app data.</p>
-</details>
-
-<details>
-  <summary><strong>PDF Save As opens but no file appears</strong></summary>
-  <p>Choose a destination folder in Android's document picker and confirm the Save action.</p>
-</details>
-
-## ✦ App identity
+## App Identity
 
 | Property | Value |
 |---|---|
-| Product | **Secret** |
-| Product category | Travel Expense Manager |
+| Product Name | **Secret** |
+| Product Category | Travel Expense Manager |
 | Publisher | Openroot Systems |
 | Application ID | `com.openroot.travelmanager` |
-| Current version | `1.0.0` |
-| Minimum Android | API 26 · Android 8.0 |
+| Current Version | `1.0.0` |
+| Minimum Android SDK | API 26 (Android 8.0) |
 | Compile / Target SDK | API 36 |
 
 ---
@@ -283,7 +210,5 @@ A few things to know:
 **SECRET**  ·  *by Openroot Systems*
 
 <sub>Smart Travel Expense Management System</sub>
-
-<sub>Built for simpler group travel. Designed for clearer shared spending.</sub>
 
 </div>
