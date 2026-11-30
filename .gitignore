@@ -1,0 +1,42 @@
+.gradle/
+.idea/
+**/build/
+local.properties
+*.iml
+.DS_Store
+
+# Local signing material and credentials — never commit private keys or passwords.
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+signing-config.properties
+secrets.properties
+credentials.properties
+
+# Local environment/service configuration. Commit only explicitly reviewed templates.
+.env
+.env.*
+!.env.example
+!.env.sample
+google-services.json
+service-account*.json
+*service-account*.json
+
+# Device data, exports, diagnostics, and packaged outputs.
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+*.bak
+*.backup
+*.apk
+*.aab
+captures/
+exports/
