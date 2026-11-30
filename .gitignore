@@ -1,9 +1,17 @@
 .gradle/
 .idea/
 **/build/
+app/release/
+*.apk
+*.aab
+*.apks
+*.idsig
+*.dm
 local.properties
 *.iml
 .DS_Store
+.tools/
+.gitleaks-report*.json
 
 # Local signing material and credentials — never commit private keys or passwords.
 *.jks
@@ -12,11 +20,15 @@ local.properties
 *.pfx
 *.pem
 *.key
+*.der
+*.crt
+*.cer
 keystore.properties
 signing.properties
 signing-config.properties
 secrets.properties
 credentials.properties
+key.properties
 
 # Local environment/service configuration. Commit only explicitly reviewed templates.
 .env
@@ -36,7 +48,14 @@ service-account*.json
 *.log
 *.bak
 *.backup
+*.tmp
+*.temp
+*.swp
+*.swo
 *.apk
 *.aab
 captures/
 exports/
+backups/
+*.csv
+*.pdf

@@ -1,0 +1,5 @@
+# Verified false positives in the README bundled with the ignored, checksum-
+# verified Gitleaks executable. These exact fingerprints do not suppress any
+# project source, documentation, staged change, or Git-history finding.
+.tools/gitleaks/README.md:generic-api-key:574
+.tools/gitleaks/README.md:sidekiq-secret:47

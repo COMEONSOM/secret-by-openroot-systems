@@ -1,0 +1,9 @@
+# Pinned to the official Gitleaks v8.30.1 release (reviewed 2026-11-30).
+# The repository hooks in .githooks are authoritative and fail closed when
+# Gitleaks is unavailable. This configuration additionally supports pre-commit.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+        name: Gitleaks staged-secret scan

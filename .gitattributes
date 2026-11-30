@@ -1,0 +1,8 @@
+# Keep generated and binary files out of text-oriented tooling.
+*.apk binary
+*.aab binary
+*.jks binary
+*.keystore binary
+*.p12 binary
+*.pfx binary
+*.png binary
